@@ -6,7 +6,7 @@
 /*   By: mkohoute <mkohoute@student.42prague.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:46:58 by mkohoute          #+#    #+#             */
-/*   Updated: 2026/12/07 11:50:51 by mkohoute         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:21:41 by mkohoute         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	*ft_grow(void *ptr, size_t used, size_t size)
 	void	*fresh;
 
 	if (used > size)
-    	return (NULL);
+		return (NULL);
 	fresh = malloc(size);
 	if (!fresh)
 		return (NULL);

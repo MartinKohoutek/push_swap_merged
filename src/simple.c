@@ -6,7 +6,7 @@
 /*   By: mkohoute <mkohoute@student.42prague.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 20:00:00 by jenofoma          #+#    #+#             */
-/*   Updated: 2026/12/07 12:04:34 by mkohoute         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:21:10 by mkohoute         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,10 +96,7 @@ void	sort_simple(t_context *ctx)
 	if (ctx->ops_error || ctx->a.size < 2 || is_sorted(&ctx->a))
 		return ;
 	if (ctx->a.size <= SORT_SMALL_MAX)
-	{
-		sort_small(ctx);
-		return ;
-	}
+		return (sort_small(ctx));
 	len = malloc(sizeof(int) * ctx->a.size);
 	keep = malloc(sizeof(int) * ctx->a.size);
 	if (!len || !keep)
