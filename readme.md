@@ -32,11 +32,14 @@ The bonus `checker` reads operations from `stdin`, executes them and prints `OK`
 ### Compilation
 
 ```bash
-    make            # builds the push_swap binary
-	make bonus		# builds the checker binary
+    make [all]      # builds the push_swap binary
+    make bonus      # builds the checker binary
     make clean      # removes object files
     make fclean     # removes object files and the binary
     make re         # fclean + all
+    make debug      # Rebuild push_swap with ASan + UBSan
+    make cdebug     # Rebuild checker with ASan + UBSan
+    make help       # display help
 ```
 
 The `Makefile` compiles the project using `cc` with

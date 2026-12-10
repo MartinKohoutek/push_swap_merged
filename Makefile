@@ -37,22 +37,29 @@ banner:
 	@printf "$$BANNER"
 
 $(NAME): $(CORE_OBJ) $(PS_OBJ)
-	$(CC) $(CFLAGS) $^ -o $@
+	@printf "$(C_CLEAR_LINE)$(C_YELLOW)$(C_BOLD)Linking: $(C_WHITE)%s$(C_RESET)\n" "$@"
+	@$(CC) $(CFLAGS) $^ -o $@
+	@printf "$(C_GREEN)$(C_BOLD)Push_swap built successfully!$(C_RESET)\n"
 
-bonus: $(BONUS_NAME)
+bonus: banner $(BONUS_NAME)
 
 $(BONUS_NAME): $(CORE_OBJ) $(BONUS_OBJ)
-	$(CC) $(CFLAGS) $^ -o $@
+	@printf "$(C_CLEAR_LINE)$(C_YELLOW)$(C_BOLD)Linking: $(C_WHITE)%s$(C_RESET)\n" "$@"
+	@$(CC) $(CFLAGS) $^ -o $@
+	@printf "$(C_GREEN)$(C_BOLD)Checker built successfully!$(C_RESET)\n"
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c Makefile
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(CPPFLAGS) $(DEPFLAGS) -c $< -o $@
+	@printf "$(C_CLEAR_LINE)$(C_BLUE)  ›  Compiling: $(C_WHITE)$<...$(C_RESET)"
+	@$(CC) $(CFLAGS) $(CPPFLAGS) $(DEPFLAGS) -c $< -o $@
 
 clean:
-	$(RMDIR) $(OBJ_DIR)
+	@$(RMDIR) $(OBJ_DIR)
+	@printf "$(C_YELLOW)Object files cleaned.$(C_RESET)\n"
 
 fclean: clean
-	$(RM) $(NAME) $(BONUS_NAME)
+	@$(RM) $(NAME) $(BONUS_NAME)
+	@printf "$(C_RED)Executables removed.$(C_RESET)\n"
 
 re: fclean all
 
@@ -62,7 +69,9 @@ help:
 debug: CFLAGS += -g -fsanitize=address,undefined
 debug: fclean all
 
+cdebug: CFLAGS += -g -fsanitize=address,undefined
+cdebug: fclean bonus
+
 -include $(DEPS)
 
-# Change per merge plan (M1): help and debug added to .PHONY.
-.PHONY: all bonus clean fclean re banner help debug
+.PHONY: all bonus clean fclean re banner help debug cdebug
